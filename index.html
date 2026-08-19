@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Berry Pop 🍓</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-decor">
+  <span class="floaty f1">🍓</span>
+  <span class="floaty f2">🌸</span>
+  <span class="floaty f3">🫐</span>
+  <span class="floaty f4">🌷</span>
+  <span class="floaty f5">🍒</span>
+  <span class="floaty f6">🌼</span>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="logo">BERRY POP <span>🍓</span></div>
+  <div class="stats">
+    <div class="stat coin">🪙 <span id="statCoins">0</span></div>
+    <div class="stat level">⭐ Lvl <span id="statLevel">1</span></div>
+    <div class="xpbar">
+      <div class="xpfill" id="xpFill"></div>
+      <span class="xptext" id="xpText">0/50 XP</span>
+    </div>
+  </div>
+  <button class="resetBtn" id="resetBtn" title="Rifillo progresin">⟲</button>
+</header>
+
+<nav class="mainnav">
+  <button class="navBtn active" data-screen="town">🏠 PLAY</button>
+  <button class="navBtn" data-screen="shop">🍰 SHOP</button>
+  <button class="navBtn" data-screen="recipes">📖 RECIPES</button>
+  <button class="navBtn" data-screen="challenges">🏆 CHALLENGES</button>
+</nav>
+
+<main class="content">
+
+  <!-- TOWN -->
+  <section id="screen-town" class="screen active">
+    <h2 class="screenTitle">Berry Town 🌷</h2>
+    <p class="screenSub">Zgjidh një vend për të vizituar!</p>
+    <div class="townGrid">
+      <button class="buildingCard" data-screen="farm">
+        <div class="buildingIcon">🌾</div>
+        <div class="buildingName">Berry Farm</div>
+        <div class="buildingDesc">Mblidh berries të freskëta</div>
+      </button>
+      <button class="buildingCard" data-screen="shop">
+        <div class="buildingIcon">🍰</div>
+        <div class="buildingName">Berry Shop</div>
+        <div class="buildingDesc">Krijo receta të shijshme</div>
+      </button>
+      <button class="buildingCard" data-screen="market">
+        <div class="buildingIcon">🛒</div>
+        <div class="buildingName">Market</div>
+        <div class="buildingDesc">Bli berries me coins</div>
+      </button>
+      <button class="buildingCard" data-screen="cafe">
+        <div class="buildingIcon">☕</div>
+        <div class="buildingName">Café</div>
+        <div class="buildingDesc">Shërbe klientët</div>
+      </button>
+      <button class="buildingCard" data-screen="park">
+        <div class="buildingIcon">🌳</div>
+        <div class="buildingName">Park</div>
+        <div class="buildingDesc">Pusho dhe gjej surpriza</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- FARM -->
+  <section id="screen-farm" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">🌾 Berry Farm</h2>
+    <p class="screenSub">Kliko mbi berries për t'i mbledhur!</p>
+    <div class="grid" id="farmGrid"></div>
+  </section>
+
+  <!-- SHOP (craft) -->
+  <section id="screen-shop" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">🍰 Berry Shop</h2>
+    <p class="screenSub">Zgjidh recetën dhe berry-n për të krijuar produkt!</p>
+    <div class="grid" id="shopGrid"></div>
+    <h3 class="subTitle">📦 Stoku i dyqanit</h3>
+    <div class="stockRow" id="stockRow"></div>
+  </section>
+
+  <!-- MARKET -->
+  <section id="screen-market" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">🛒 Market</h2>
+    <p class="screenSub">Bli berries shtesë me coins</p>
+    <div class="grid" id="marketGrid"></div>
+  </section>
+
+  <!-- CAFE -->
+  <section id="screen-cafe" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">☕ Café</h2>
+    <p class="screenSub">Plotëso porositë e klientëve</p>
+    <div class="orderCard" id="orderCard"></div>
+  </section>
+
+  <!-- PARK -->
+  <section id="screen-park" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">🌳 Park</h2>
+    <p class="screenSub">Një moment qetësie mes lules dhe berries 🌸</p>
+    <div class="parkCard">
+      <div class="parkFlowers">🌸🌷🌼🌸🌷</div>
+      <button class="bigBtn" id="restBtn">😌 Pusho pak</button>
+      <p id="parkMsg" class="parkMsg"></p>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="screen-recipes" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">📖 Recipe Book</h2>
+    <div class="grid" id="recipesGrid"></div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section id="screen-challenges" class="screen">
+    <button class="backBtn" data-screen="town">🏠 Kthehu</button>
+    <h2 class="screenTitle">🏆 Challenges</h2>
+    <div class="challengeList" id="challengeList"></div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
